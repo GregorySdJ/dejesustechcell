@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>De Jesus Tech Cell | Reparación Profesional</title>
+
+<meta name="description"
+content="Reparación profesional de celulares en República Dominicana. Pantallas, baterías, software y más. Envíos nacionales.">
+
+<meta name="keywords"
+content="reparación celulares RD, iphone samsung arreglo, cambiar pantalla, baterías celulares">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0a0a0a;
+color:white;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+/* SPLASH */
+
+#splash{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+transition:1.5s ease;
+overflow:hidden;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+.logo{
+font-family:'Orbitron',sans-serif;
+font-size:3em;
+background:linear-gradient(90deg,#00f0ff,#25D366);
+-webkit-background-clip:text;
+color:transparent;
+animation:glow 2s infinite alternate;
+z-index:2;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #00f0ff;}
+to{text-shadow:0 0 25px #25D366;}
+}
+
+.tagline{
+margin-top:15px;
+font-size:1.1em;
+z-index:2;
+}
+
+.loader{
+margin-top:25px;
+width:250px;
+height:5px;
+background:#222;
+border-radius:10px;
+overflow:hidden;
+z-index:2;
+}
+
+.loader div{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00f0ff,#25D366);
+animation:load 3s linear forwards;
+}
+
+@keyframes load{
+to{width:100%}
+}
+
+.fade-out{
+opacity:0;
+visibility:hidden;
+transition:1.5s;
+}
+
+/* HEADER */
+
+header{
+padding:80px 20px;
+text-align:center;
+background:linear-gradient(135deg,#111,#007BFF);
+}
+
+/* MAIN */
+
+section{
+padding:60px 20px;
+max-width:1200px;
+margin:auto;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#151515;
+padding:25px;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:#007BFF;
+}
+
+/* FORM */
+
+select,input{
+padding:12px;
+border-radius:8px;
+border:none;
+margin:10px 0;
+width:80%;
+max-width:300px;
+font-size:1em;
+}
+
+#errorMsg{
+color:#ff5555;
+margin-top:5px;
+}
+
+/* WHATSAPP BTN */
+
+#btnWhatsApp{
+display:none;
+margin-top:15px;
+padding:15px 30px;
+background:#25D366;
+color:white;
+border-radius:8px;
+font-weight:bold;
+text-decoration:none;
+transition:0.3s;
+}
+
+#btnWhatsApp:hover{
+background:#1ebe5d;
+transform:scale(1.05);
+}
+
+#precioServicio{
+margin-top:10px;
+font-weight:bold;
+font-size:1.2em;
+color:#00f0ff;
+}
+
+/* FOOTER */
+
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+/* WHATSAPP FLOAT */
+
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 18px;
+border-radius:50%;
+font-size:24px;
+text-decoration:none;
+z-index:999;
+box-shadow:0 0 10px #25D366;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:768px){
+
+.logo{font-size:2em}
+
+header{padding:40px 10px}
+
+.card{font-size:0.9em}
+
+section{padding:40px 10px}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+
+<div id="splash">
+
+<canvas id="bg"></canvas>
+
+<div class="logo">Bienvenido/a</div>
+
+<div class="tagline">Tu dispositivo está seguro con nosotros</div>
+
+<div class="loader"><div></div></div>
+
+</div>
+
+<!-- FLOAT BUTTON -->
+
+<a href="https://wa.me/18297743499"
+class="whatsapp-float"
+target="_blank">💬</a>
+
+<!-- HEADER -->
+
+<header>
+
+<h1>De Jesus Tech Cell</h1>
+
+<p>Envíos a toda República Dominicana 🇩🇴</p>
+
+</header>
+
+<!-- MAIN -->
+
+<section>
+
+<h2>Selecciona tu Servicio</h2>
+
+<div class="grid">
+
+<div class="card" onclick="selectService('Pantalla')">📱 Cambio de Pantalla</div>
+<div class="card" onclick="selectService('Bateria')">🔋 Cambio de Batería</div>
+<div class="card" onclick="selectService('Carga')">🔌 Centro de Carga</div>
+<div class="card" onclick="selectService('Agua')">💧 Daño por Agua</div>
+<div class="card" onclick="selectService('Software')">💻 Software</div>
+
+</div>
+
+<!-- MARCA -->
+
+<div id="marcaContainer" style="display:none;">
+
+<h3>Selecciona la Marca</h3>
+
+<select id="marcaSelect" onchange="showModelOptions()">
+
+<option value="">--Selecciona Marca--</option>
+<option value="iPhone">iPhone</option>
+<option value="Samsung">Samsung</option>
+<option value="Xiaomi">Xiaomi</option>
+<option value="Motorola">Motorola</option>
+
+</select>
+
+</div>
+
+<!-- MODELO -->
+
+<div id="modeloContainer" style="display:none;">
+
+<h3>Selecciona el Modelo</h3>
+
+<select id="modeloSelect" onchange="updatePrecio()">
+
+<option value="">--Selecciona Modelo--</option>
+
+</select>
+
+</div>
+
+<div id="precioServicio"></div>
+
+<!-- CLIENTE -->
+
+<div id="clienteContainer" style="display:none;">
+
+<h3>Ingresa tus datos</h3>
+
+<input type="text" id="nombre" placeholder="Nombre completo" oninput="checkClienteInfo()">
+
+<input type="text" id="telefono" placeholder="Ej: 8091234567" oninput="checkClienteInfo()">
+
+<input type="text" id="direccion" placeholder="Dirección o ciudad" oninput="checkClienteInfo()">
+
+<p id="errorMsg"></p>
+
+<br>
+
+<a id="btnWhatsApp" target="_blank">Enviar por WhatsApp</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 De Jesus Tech Cell - RD
+</footer>
+
+<!-- SCRIPT -->
+
+<script>
+
+/* PARTICULAS */
+
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+for(let i=0;i<80;i++){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vx:(Math.random()-0.5),
+vy:(Math.random()-0.5)
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+p.x+=p.vx;
+p.y+=p.vy;
+
+if(p.x<0||p.x>canvas.width)p.vx*=-1;
+if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fillStyle="#00f0ff";
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+/* SPLASH TIME */
+
+setTimeout(()=>{
+
+document.getElementById("splash").classList.add("fade-out");
+
+},3000);
+
+/* VARIABLES */
+
+let servicio="";
+let marca="";
+let modelo="";
+
+/* MODELOS */
+
+const modelos={
+
+iPhone:["iPhone X","iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15"],
+
+Samsung:["Galaxy A","Galaxy S","Galaxy Note"],
+
+Xiaomi:["Redmi","Poco","Mi"],
+
+Motorola:["Moto G","Moto E","Moto Edge"]
+
+};
+
+/* PRECIOS */
+
+const precios={
+
+Pantalla:{
+iPhone:{
+"iPhone X":"RD$1150 A RD$2000",
+"iPhone 11":"RD$1300 A RD$2800",
+"iPhone 12":"RD$1400 A RD$3100",
+"iPhone 13":"RD$1995 A RD$3600",
+"iPhone 14":"RD$2800 A RD$6890",
+"iPhone 15":"RD$5200 A RD$7995"
+},
+Samsung:{
+"Galaxy A":"RD$1800 A RD$2800",
+"Galaxy S":"RD$2600 A RD$3600"
+}
+},
+
+Bateria:{
+iPhone:{
+"iPhone X":"RD$900 A RD$1600",
+"iPhone 11":"RD$1100 A RD$1700",
+"iPhone 12":"RD$1400 A RD$2100",
+"iPhone 13":"RD$1700 A RD$2200",
+"iPhone 14":"RD$1900 A RD$2500"
+},
+Samsung:{
+"Galaxy A":"RD$700 A RD$1600",
+"Galaxy S":"RD$1000 A RD$2300"
+}
+},
+
+Carga:{
+iPhone:{
+"iPhone X":"RD$800 A RD$1600",
+"iPhone 11":"RD$900 A RD$1800",
+"iPhone 12":"RD$1000 A RD$2300"
+},
+Samsung:{
+"Galaxy A":"RD$600 A RD$1200",
+"Galaxy S":"RD$850 A RD$1500"
+}
+},
+
+Agua:{
+iPhone:{Todos:"RD$1500"},
+Samsung:{Todos:"RD$1200"},
+Xiaomi:{Todos:"RD$1000"},
+Motorola:{Todos:"RD$900"}
+},
+
+Software:{
+iPhone:{Todos:"RD$600"},
+Samsung:{Todos:"RD$500"},
+Xiaomi:{Todos:"RD$400"},
+Motorola:{Todos:"RD$400"}
+}
+
+};
+
+/* SERVICIO */
+
+function selectService(s){
+
+servicio=s;
+
+document.getElementById("marcaContainer").style.display="block";
+document.getElementById("modeloContainer").style.display="none";
+document.getElementById("clienteContainer").style.display="none";
+
+document.getElementById("precioServicio").innerText="";
+document.getElementById("btnWhatsApp").style.display="none";
+document.getElementById("errorMsg").innerText="";
+
+}
+
+/* MODELOS */
+
+function showModelOptions(){
+
+marca=document.getElementById("marcaSelect").value;
+
+const select=document.getElementById("modeloSelect");
+
+select.innerHTML="<option value=''>--Selecciona Modelo--</option>";
+
+modelos[marca].forEach(m=>{
+select.innerHTML+=`<option>${m}</option>`;
+});
+
+document.getElementById("modeloContainer").style.display="block";
+document.getElementById("clienteContainer").style.display="block";
+
+checkClienteInfo();
+
+}
+
+/* PRECIO */
+
+function updatePrecio(){
+
+modelo=document.getElementById("modeloSelect").value;
+
+if(!servicio||!marca||!modelo)return;
+
+let precio=
+precios[servicio]?.[marca]?.[modelo] ||
+precios[servicio]?.[marca]?.["Todos"] ||
+"Precio a consultar";
+
+document.getElementById("precioServicio").innerText=
+"Precio estimado: "+precio;
+
+checkClienteInfo();
+
+}
+
+/* VALIDAR */
+
+function checkClienteInfo(){
+
+const nombre=document.getElementById("nombre").value.trim();
+const tel=document.getElementById("telefono").value.trim();
+const dir=document.getElementById("direccion").value.trim();
+
+const error=document.getElementById("errorMsg");
+
+if(!servicio||!marca||!modelo||!nombre||!tel||!dir){
+
+document.getElementById("btnWhatsApp").style.display="none";
+error.innerText="";
+return;
+
+}
+
+/* RD Phone Validation */
+
+if(!/^(809|829|849)[0-9]{7}$/.test(tel)){
+
+error.innerText="Teléfono inválido (809 / 829 / 849)";
+document.getElementById("btnWhatsApp").style.display="none";
+return;
+
+}
+
+error.innerText="";
+
+let precio=
+precios[servicio]?.[marca]?.[modelo] ||
+precios[servicio]?.[marca]?.["Todos"] ||
+"Precio a consultar";
+
+let mensaje=`Hola, mi nombre es ${nombre}.
+Tel: ${tel}
+Dirección: ${dir}
+Servicio: ${servicio}
+Equipo: ${marca} ${modelo}
+Precio: ${precio}`;
+
+localStorage.setItem("ultimoCliente",mensaje);
+
+document.getElementById("btnWhatsApp").href=
+"https://wa.me/18297743499?text="+encodeURIComponent(mensaje);
+
+document.getElementById("btnWhatsApp").style.display="inline-block";
+
+}
+
+</script>
+
+</body>
+</html>
